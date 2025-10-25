@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confia po! >.<'</title>
+<style>
+  body {
+    background: radial-gradient(circle at center, #1a1a1a 0%, #000 90%);
+    font-family: 'Orbitron', sans-serif;
+    color: #f5f5f5;
+    overflow: hidden;
+    text-align: center;
+    height: 100vh;
+  }
+
+  h1 {
+    font-size: 2.4em;
+    color: #e50914;
+    text-shadow: 0 0 8px #ff0000, 0 0 20px #550000;
+    margin-top: 60px;
+    letter-spacing: 2px;
+    animation: glitch 2s infinite alternate;
+  }
+
+  @keyframes glitch {
+    0% { text-shadow: 2px 2px #ff0000; }
+    50% { text-shadow: -2px -2px #ffffff; }
+    100% { text-shadow: 2px -2px #ff0000; }
+  }
+
+  .container {
+    position: relative;
+    margin-top: 60px;
+    z-index: 2;
+  }
+
+  button {
+    padding: 15px 40px;
+    font-size: 1.2em;
+    border: 2px solid #e50914;
+    border-radius: 8px;
+    cursor: pointer;
+    background: transparent;
+    color: #f5f5f5;
+    transition: all 0.2s;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  #sim {
+    background: linear-gradient(45deg, #e50914, #ff3333);
+    color: white;
+  }
+
+  #sim:hover {
+    transform: scale(1.1);
+    background: linear-gradient(45deg, #ff3333, #e50914);
+    box-shadow: 0 0 10px #e50914;
+  }
+
+  #nao {
+    background: #111;
+    border: 1px solid #ff3333;
+    position: fixed;
+  }
+
+  .frase {
+    margin-top: 30px;
+    font-size: 1.1em;
+    color: #ccc;
+    min-height: 40px;
+  }
+
+  .confete {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    animation: cair 2s linear forwards;
+  }
+
+  @keyframes cair {
+    to {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  /* Modal */
+  .modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(10,10,10,0.9);
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .folha {
+    background: #111;
+    color: #f5f5f5;
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    border: 2px solid #e50914;
+    border-radius: 10px;
+    text-align: center;
+    animation: aparecer 0.6s ease-out;
+    box-shadow: 0 0 20px #e50914;
+  }
+
+  .nota {
+    font-size: 3.5em;
+    color: #ff3333;
+    text-shadow: 0 0 10px #ff0000;
+    margin-bottom: 10px;
+  }
+
+  .texto-modal p {
+    margin: 8px 0;
+  }
+
+  .btn-fechar {
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    cursor: pointer;
+  }
+
+  .btn-fechar:hover {
+    background: #ff3333;
+  }
+
+  .video-container {
+    margin-top: 20px;
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    height: 0;
+  }
+
+  .video-container iframe {
+    position: absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+  }
+
+  @keyframes aparecer {
+    from {transform: scale(0.6); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+  }
+</style>
+</head>
+<body>
+
+<h1>🎤 Ei, Cynthia... <br> Aceita esse convite? 🤘</h1>
+<div class="container">
+  <button id="sim">Sim!</button>
+  <button id="nao">Não 😅</button>
+  <div class="frase" id="frase"></div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="folha">
+    <div class="nota">🎶</div>
+    <div class="texto-modal">
+      <p><b>Parabéns, Cynthia!</b></p>
+      <p>Você clicou em “Sim” — agora o clima é de amor e música 🎸❤️</p>
+    </div>
+    <div class="video-container" id="video-container"></div>
+    <button class="btn-fechar" id="fechar">Fechar</button>
+  </div>
+</div>
+
+<script>
+  const nao = document.getElementById("nao");
+  const sim = document.getElementById("sim");
+  const frase = document.getElementById("frase");
+  const modal = document.getElementById("modal");
+  const fechar = document.getElementById("fechar");
+  const videoContainer = document.getElementById("video-container");
+
+  const frases = [
+    "Sério que achou que seria tão fácil?",
+    "Po bixo, para tá feio, aceita logo!",
+    "Se continuar assim, não vou poder mostrar minha coleção de astronautas! :C",
+    "kkk para de brincadeira, sei que não é essa sua escolha...",
+    "Aceita logo essa porra!",
+    "Brincadeira... rsrsrs, aceita neném <3",
+    "Tudo de nada e nada de tudo :), mas não vai ser agora",
+    "Caraca, tô começando a achar que você não quer... mas acho que tô enganado",
+    "Aceita... Por favor :c, te pago um x-salada do bão e uma Sukita de laranja",
+    "Não vou deixar! 😜"
+  ];
+
+  document.addEventListener("mousemove", (e) => {
+    const rect = nao.getBoundingClientRect();
+    const distX = Math.abs(e.clientX - (rect.left + rect.width/2));
+    const distY = Math.abs(e.clientY - (rect.top + rect.height/2));
+    if (distX < 120 && distY < 80) {
+      const maxX = window.innerWidth - rect.width - 20;
+      const maxY = window.innerHeight - rect.height - 20;
+      nao.style.left = Math.random()*maxX + "px";
+      nao.style.top = Math.random()*maxY + "px";
+      frase.textContent = frases[Math.floor(Math.random() * frases.length)];
+    }
+  });
+
+  sim.addEventListener("click", () => {
+    frase.textContent = "";
+    modal.style.display = "flex";
+
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube.com/embed/UmY3DcMuFho?autoplay=1&rel=0";
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    iframe.allowFullscreen = true;
+    iframe.frameBorder = "0";
+    videoContainer.appendChild(iframe);
+
+    for (let i = 0; i < 250; i++) {
+      const conf = document.createElement("div");
+      conf.classList.add("confete");
+      conf.style.left = Math.random()*window.innerWidth + "px";
+      conf.style.background = `hsl(${Math.random()*360},100%,50%)`;
+      document.body.appendChild(conf);
+      setTimeout(() => conf.remove(), 2500);
+    }
+  });
+
+  fechar.addEventListener("click", () => {
+    modal.style.display = "none";
+    videoContainer.innerHTML = "";
+  });
+</script>
+
+</body>
+</html>
